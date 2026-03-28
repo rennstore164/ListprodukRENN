@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENN STORE - Premium Services</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #0f0f23, #1a1a3e, #2d1b69, #16213e);
+            background-size: 600% 600%;
+            animation: gradientShift 20s ease infinite;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* NEW Animated Background Stars & Particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(3px 3px at 10% 20%, #ffd700, transparent),
+                radial-gradient(2px 2px at 30% 60%, #00d4ff, transparent),
+                radial-gradient(1px 1px at 70% 30%, #ff6b9d, transparent),
+                radial-gradient(2px 2px at 50% 80%, #4ade80, transparent),
+                radial-gradient(1px 1px at 90% 70%, #f59e0b, transparent);
+            background-repeat: repeat;
+            background-size: 300px 200px;
+            animation: starFloat 25s linear infinite;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.2) 0%, transparent 50%);
+            animation: nebulaShift 30s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        @keyframes starFloat {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-120px) rotate(120deg); opacity: 0.3; }
+        }
+
+        @keyframes nebulaShift {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 0;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #00d4ff, #ff6b9d, #4ade80, #f59e0b);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoGlow 4s ease-in-out infinite alternate;
+            text-shadow: 0 0 40px rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+
+        @keyframes logoGlow {
+            0% { filter: hue-rotate(0deg) brightness(1); text-shadow: 0 0 40px rgba(255,255,255,0.6); }
+            100% { filter: hue-rotate(360deg) brightness(1.3); text-shadow: 0 0 60px rgba(255,255,255,0.9); }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #e0e6ed;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .contact-section {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255,255,255,0.25);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .contact-title {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.6);
+        }
+
+        .wa2-btn {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            box-shadow: 0 10px 30px rgba(17,153,142,0.4);
+        }
+
+        .wa2-btn:hover {
+            box-shadow: 0 15px 40px rgba(17,153,142,0.6);
+        }
+
+        .ig-btn {
+            background: linear-gradient(45deg, #e4405f, #f77737);
+            box-shadow: 0 10px 30px rgba(228,64,95,0.4);
+        }
+
+        .ig-btn:hover {
+            box-shadow: 0 15px 40px rgba(228,64,95,0.6);
+        }
+
+        /* LIST PRODUK BERURUTAN VERTIKAL */
+        .products-list {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item:hover {
+            background: rgba(255,255,255,0.1);
+            padding-left: 20px;
+            border-radius: 15px;
+            transform: translateX(10px);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            flex: 1;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ffed4a, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(255,215,0,0.5);
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .promo-tag {
+            position: absolute;
+            top: -5px;
+            right: 0;
+            background: linear-gradient(45deg, #ff4757, #ff6b7a);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #b0b8c4;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .products-list {
+                padding: 25px 20px;
+                margin: 0 10px;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .product-price {
+                align-self: flex-end;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">RENN STORE</h1>
+            <p class="subtitle">Premium Services Sultan Edition ✨</p>
+        </div>
+
+        <div class="contact-section">
+            <div class="contact-title">🔥 JIKA INGIN ORDER CHAT DISINI 🔥</div>
+            <div class="contact-links">
+                <a href="https://wa.me/6283150534657" target="_blank" class="contact-btn">
+                    📱 WA 1
+                </a>
+                <a href="https://wa.me/628895693992" target="_blank" class="contact-btn wa2-btn">
+                    📱 WA 2
+                </a>
+                <a href="https://instagram.com/renn_bae04" target="_blank" class="contact-btn ig-btn">
+                    📸 IG @renn_bae04
+                </a>
+            </div>
+        </div>
+
+        <div class="products-list">
+            <div class="product-item">
+                <span class="promo-tag">PROMO</span>
+                <div class="product-name">JASTEB 200 RESS</div>
+                <div class="product-price">Rp 5K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">JASBUG</div>
+                <div class="product-price">Rp 5K / Nomor</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">SUNTIK SALURAN</div>
+                <div class="product-price">Rp 10K (100P)</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">JOIN MURJASTEB BY KING RENN</div>
+                <div class="product-price">Rp 10K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">JOIN MURNOK</div>
+                <div class="product-price">Rp 10K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">PANEL JASTEB PERMANEN</div>
+                <div class="product-price">Rp 25K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">WEB NOKOS</div>
+                <div class="product-price">Rp 3K / Web</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">NOKOS INDO</div>
+                <div class="product-price">Rp 5K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">ROLE APK MAJA</div>
+                <div class="product-price">Menyesuaikan</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">OWNER MAJA</div>
+                <div class="product-price">Rp 60K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">VVIP PERMANEN MAJA</div>
+                <div class="product-price">Rp 50K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">TK PERMANEN MAJA</div>
+                <div class="product-price">Rp 40K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">RESELLER PERMANEN MAJA</div>
+                <div class="product-price">Rp 35K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">RESELLER 1 BULAN MAJA</div>
+                <div class="product-price">Rp 30K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">MEMBER PERMANEN MAJA</div>
+                <div class="product-price">Rp 20K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">MEMBER 1 BULAN MAJA</div>
+                <div class="product-price">Rp 15K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">JASA UP DABIS SAMPE JADI</div>
+                <div class="product-price">Rp 10K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">ALL APK JP / 20 APK JB SEMUA</div>
+                <div class="product-price">Rp 10K</div>
+            </div>
+
+            <div class="product-item">
+                <div class="product-name">JASA JEBOL VDA</div>
+                <div class="product-price">Rp 15K</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 RENN STORE - Premium Sultan Services Only 🔥✨</p>
+        </div>
+    </div>
+</body>
+</html>
